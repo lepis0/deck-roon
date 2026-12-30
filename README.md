@@ -10,7 +10,8 @@ sidottu Maciin: se on Docker-kontti, joka toimii palvelimella.
 
 ## Mitä saat
 
-- **Web-sivu** (`http://<unraid-ip>:8795`): viikon albumit kansikuvineen ja perusteluineen.
+- **Web-sivu** (`http://<unraid-ip>:8795`): viikon albumit kansikuvineen, genreineen ja
+  perusteluineen. Metallibändeistä näkyvät myös teemat ja kotimaa.
   - **▶ Soita / + Jonoon**: albumi soimaan valitussa Roon-zonessa. Deck hakee albumin
     Roonin omalla haulla ja käyttää samaa Play Album → Play Now / Queue -polkua kuin
     Roonin oma sovellus.
@@ -46,6 +47,11 @@ sidottu Maciin: se on Docker-kontti, joka toimii palvelimella.
 - `deck taste` tulostaa makuprofiilin: Last.fm:n top-artistit (kaikki ajat, 3 vuotta,
   12 kk), top-albumit, jokaisen albumin, jota olet soittanut vähintään 3 kertaa,
   hyllysi, otoksen TIDAL-suosikeistasi ja aiemmat listat sekä niistä annetun palautteen.
+- `deck genres` hakee listan valmistuttua metallibändien genren, teemat ja kotimaan
+  [Metal Archivesista](https://www.metal-archives.com). Bändi tunnistetaan albumin
+  perusteella, koska samannimisiä bändejä on paljon. Muille levyille jää Clauden antama
+  lyhyt genre. Haku kestää pari minuuttia, koska sivusto pyytää kolmen sekunnin välin
+  pyyntöjen väliin.
 - `deck curate submit [--dry-run]` tarkistaa Clauden ehdokkaat TIDALista ja hylkää
   albumit, jotka jo tunnet (kuunneltu, hyllyssä, TIDAL-suosikeissa, ehdotettu aiemmin).
   Ilman `--dry-run`-valitsinta se kirjoittaa listan ja tekee soittolistan.
@@ -151,6 +157,7 @@ lyhentää tämän muotoon `bin/deck taste`.
 |---|---|
 | `deck taste` | Tulostaa makuprofiilin JSONina |
 | `deck curate submit [--dry-run] < ehdokkaat.json` | Tarkistaa ehdokkaat ja kirjoittaa listan |
+| `deck genres` | Hakee puuttuvat Metal Archives -tiedot viikon listalle |
 | `deck playlist` | Tekee viikon TIDAL-soittolistan uudelleen |
 | `deck tidal login` / `deck tidal finish <osoite>` | TIDAL-kirjautuminen komentoriviltä |
 

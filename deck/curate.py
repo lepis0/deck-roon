@@ -97,7 +97,8 @@ def check(candidates: list[dict], hits: list[list[Album] | None], shelf: list[di
             passed.append({"id": album.id, "artist": album.artist, "artists": album.artists,
                            # The original year: TIDAL's release date is often a reissue's.
                            "album": album.title, "year": _year(c.get("year")) or album.year,
-                           "cover": album.cover, "url": album.url, "reason": c.get("reason", "").strip()})
+                           "cover": album.cover, "url": album.url, "reason": c.get("reason", "").strip(),
+                           "genre": str(c.get("genre") or "").strip()})
 
     unused = passed[MAX_ALBUMS:]
     passed = passed[:MAX_ALBUMS]

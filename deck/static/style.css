@@ -119,6 +119,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 20px 24px 60px; }
 .title .num { color: var(--muted); font-weight: 400; margin-right: 6px; font-variant-numeric: tabular-nums; }
 .artist { color: var(--muted); }
 .year { color: var(--muted); font-variant-numeric: tabular-nums; }
+.details { color: var(--muted); font-size: 14px; max-width: 70ch; overflow-wrap: anywhere; }
+.details .genre { color: var(--text); font-weight: 600; }
+.details a { display: inline-block; padding: 4px 0; color: inherit; }
+.details a:hover { color: var(--accent); }
 .reason { margin: 2px 0 4px; max-width: 70ch; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }

@@ -118,6 +118,25 @@ function arcLink(album) {
   return el("a", { href: "roonarc://", title: "Kopioi albumin nimen ja avaa Roon ARCin", onclick: copy }, "ARC ↗");
 }
 
+const regionNames = new Intl.DisplayNames(["fi"], { type: "region" });
+
+function countryName(code) {
+  // Metal Archives uses XX for international bands and ZZ for unknown.
+  if (!code || code === "ZZ") return null;
+  return code === "XX" ? "kansainvälinen" : regionNames.of(code);
+}
+
+function bandDetails(album) {
+  const metal = album.metal;
+  const genre = metal?.genre || album.genre;
+  if (!genre) return null;
+  const country = countryName(metal?.country);
+  return el("div", { class: "details" },
+    el("div", {}, country ? `${country} · ` : null, el("span", { class: "genre", lang: metal ? "en" : null }, genre)),
+    metal?.themes ? el("div", {}, "Teemat: ", el("span", { lang: "en" }, metal.themes)) : null,
+    metal ? el("a", { href: metal.url, target: "_blank", rel: "noopener" }, "Metal Archives ↗") : null);
+}
+
 function albumCard(album, index) {
   const onShelf = state.shelf.includes(album.id);
   const shelfButton = el("button", { class: onShelf ? "shelved" : "",
@@ -140,6 +159,7 @@ function albumCard(album, index) {
     el("div", { class: "meta" },
       el("div", { class: "title" }, el("span", { class: "num" }, String(index + 1)), album.album),
       el("div", { class: "artist" }, album.artist, album.year ? el("span", { class: "year" }, ` · ${album.year}`) : null),
+      bandDetails(album),
       album.reason ? el("p", { class: "reason" }, album.reason) : null,
       el("div", { class: "actions" }, playButton, queueButton, shelfButton, rejectButton,
         el("a", { href: album.url, target: "_blank", rel: "noopener" }, "TIDAL ↗"), arcLink(album))));
