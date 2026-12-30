@@ -33,8 +33,17 @@ async def lifespan(_: FastAPI):
     yield
 
 
+class RevalidatedFiles(StaticFiles):
+    """Without this header browsers keep using the old script after an update."""
+
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 app = FastAPI(title="Deck", lifespan=lifespan)
-app.mount("/static", StaticFiles(directory=STATIC), name="static")
+app.mount("/static", RevalidatedFiles(directory=STATIC), name="static")
 
 
 def tidal() -> Tidal:
