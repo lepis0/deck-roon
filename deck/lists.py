@@ -66,6 +66,15 @@ def publish(albums: list[dict], at: int | None = None) -> dict:
     return curated
 
 
+def update_album(album_id: str, **changes: object) -> None:
+    """Changes an album of the weekly list, if it is still there."""
+    curated = load_curated()
+    for a in (curated or {}).get("albums", []):
+        if a["id"] == album_id:
+            a.update(changes)
+            save_curated(curated)
+
+
 def _mark_history(album_id: str, **changes: object) -> None:
     history = load_history()
     for h in history:

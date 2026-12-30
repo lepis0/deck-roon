@@ -45,8 +45,8 @@ nykyiseen hakemistoon, Read ja WebSearch.
 
    ```json
    [
-     {"artist": "Gene Clark", "album": "No Other", "year": 1974, "reason": "…"},
-     {"artist": "…", "album": "…", "year": 1991, "reason": "…"}
+     {"artist": "Gene Clark", "album": "No Other", "year": 1974, "genre": "folkrock", "reason": "…"},
+     {"artist": "…", "album": "…", "year": 1991, "genre": "…", "reason": "…"}
    ]
    ```
 
@@ -56,6 +56,11 @@ nykyiseen hakemistoon, Read ja WebSearch.
 
    `year` on albumin alkuperäinen julkaisuvuosi. Sivulla näytetään se eikä TIDALin
    uusintajulkaisun vuotta.
+
+   `genre` on albumin tyyli lyhyesti suomeksi ja pienellä alkukirjaimella, yksi tai kaksi
+   sanaa: "progressiivinen rock", "hiphop", "elektroninen", "black metal". Täytä se
+   jokaiselle. Metallibändeille Deck hakee listan valmistuttua tarkemman genren, teemat ja
+   kotimaan Metal Archivesista, joten niitä ei tarvitse selvittää.
 
    Käytä jokaiselle kierrokselle uutta tiedostoa (`round-1.json`, `round-2.json`, …):
    olemassa olevia tiedostoja ei voi kirjoittaa yli. Aja komennot täsmälleen tässä

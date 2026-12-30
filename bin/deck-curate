@@ -75,6 +75,8 @@ status=${PIPESTATUS[0]}
 
 after=$(stat -c %Y "$DATA/curated.json" 2>/dev/null || echo 0)
 if [[ "$after" != "$before" ]]; then
+  # Claude's tool calls time out in two minutes, and this takes longer.
+  docker exec "$CONTAINER" deck genres 2>&1 | tee -a "$LOG"
   log "=== curate: done"
 else
   log "=== curate: claude exit $status, the list was not updated and the previous list stays"

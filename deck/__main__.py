@@ -22,6 +22,7 @@ def main() -> None:
     curate_sub = curate.add_subparsers(dest="curate_command", required=True)
     submit = curate_sub.add_parser("submit", help="tarkistaa ehdokkaat (stdin) ja kirjoittaa listan")
     submit.add_argument("--dry-run", action="store_true", help="vain tarkistus, listaa ei kirjoiteta")
+    sub.add_parser("genres", help="hakee viikon listan metallibändien tiedot Metal Archivesista")
     sub.add_parser("playlist", help="luo viikon listasta TIDAL-soittolistan")
     tidal = sub.add_parser("tidal", help="TIDAL-kirjautuminen")
     tidal_sub = tidal.add_subparsers(dest="tidal_command", required=True)
@@ -57,6 +58,10 @@ def run(args: argparse.Namespace) -> None:
         from .curate import submit as do_submit
 
         do_submit(args.dry_run)
+    elif args.command == "genres":
+        from .metal import add_details
+
+        print(add_details())
     elif args.command == "playlist":
         from .config import Config
         from .curate import sync_playlist

@@ -6,7 +6,7 @@ import re
 import unicodedata
 
 
-def _strip_brackets(name: str) -> str:
+def strip_brackets(name: str) -> str:
     out, depth = [], 0
     for c in name:
         if c in "([":
@@ -22,7 +22,7 @@ def normalize(name: str) -> str:
     """Lowercase, accents removed (ä → a), & → and, punctuation removed and bracketed
     extras skipped: "OK Computer (Remastered)" = "ok computer". A name made only of
     brackets keeps what is inside them. A " - 2011 Remaster" style suffix is dropped."""
-    source = _strip_brackets(name)
+    source = strip_brackets(name)
     if not source.strip():
         source = name
     source = re.split(r"\s[-–]\s(?=.*(remaster|edition|version|deluxe|mono|stereo|expanded|anniversary))",

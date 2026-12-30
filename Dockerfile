@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.14-slim
 
 LABEL org.opencontainers.image.source="https://github.com/lepis0/deck-roon" \
       org.opencontainers.image.description="Weekly Last.fm-based album picks, played in Roon through TIDAL" \
